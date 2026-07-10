@@ -1,19 +1,9 @@
-"""
-utils.py - Helper functions for the Rule-Based Chatbot.
-
-This module keeps the main chatbot logic clean by handling:
-- Terminal colors (ANSI escape codes)
-- ASCII banner and separator formatting
-- Date/time formatting
-"""
+"""Terminal UI helpers: colors, banner, and formatting."""
 
 from datetime import datetime
 
 
-# ---------------------------------------------------------------------------
-# ANSI Color Codes (no external packages required)
-# These special character sequences change text color in the terminal.
-# ---------------------------------------------------------------------------
+# ANSI color codes for terminal output
 RESET = "\033[0m"
 BOLD = "\033[1m"
 DIM = "\033[2m"
@@ -34,13 +24,8 @@ BRIGHT_YELLOW = "\033[93m"
 BRIGHT_MAGENTA = "\033[95m"
 BRIGHT_BLUE = "\033[94m"
 
-# Standard width used for banners, separators, and message boxes.
 BOX_WIDTH = 52
 
-
-# ---------------------------------------------------------------------------
-# ASCII Art Banner
-# ---------------------------------------------------------------------------
 ASCII_LOGO = r"""
   ____            _       _           ____        _
  |  _ \  ___  ___| | __ _| |__   ___ | __ )  ___ | |_
@@ -51,16 +36,7 @@ ASCII_LOGO = r"""
 
 
 def colorize(text: str, color: str) -> str:
-    """
-    Wrap text with an ANSI color code and reset at the end.
-
-    Args:
-        text: The message to color.
-        color: An ANSI color constant (e.g., CYAN, GREEN).
-
-    Returns:
-        Colored text safe to print in a terminal.
-    """
+    """Add color to terminal text."""
     return f"{color}{text}{RESET}"
 
 
@@ -199,10 +175,6 @@ def print_farewell() -> None:
 
 
 def get_current_datetime() -> str:
-    """
-    Return the current date and time as a readable string.
-
-    Uses Python's built-in datetime module (standard library).
-    """
+    """Return the current date and time as a readable string."""
     now = datetime.now()
     return now.strftime("Today is %A, %B %d, %Y. The current time is %I:%M %p.")

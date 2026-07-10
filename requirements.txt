@@ -1,7 +1,2 @@
-# DecodeBot Assistant - Rule-Based Chatbot
-#
-# This project uses ONLY the Python standard library.
-# No external packages are required.
-#
-# Minimum recommended version:
-# Python 3.8+
+# DecodeBot - Rule-Based Chatbot
+# Python 3.8+ | Standard library only

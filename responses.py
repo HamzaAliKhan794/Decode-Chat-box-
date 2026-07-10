@@ -1,25 +1,13 @@
-"""
-responses.py - All chatbot responses stored as dictionaries and lists.
-
-Keeping responses in a separate file makes the chatbot easy to update.
-Instead of long if-elif chains, we use dictionaries and .get().
-"""
+"""Stores all chatbot commands and responses."""
 
 import random
 
 
-# ---------------------------------------------------------------------------
-# Exit Commands
-# The main loop checks these to know when to stop the program.
-# ---------------------------------------------------------------------------
+# Words that close the chatbot
 EXIT_COMMANDS = {"bye", "goodbye", "exit", "quit"}
 
 
-# ---------------------------------------------------------------------------
-# Command Map
-# Maps normalized user input to a response key.
-# Multiple inputs can point to the same key (e.g., "hi" and "hello").
-# ---------------------------------------------------------------------------
+# Maps user input to a response type
 COMMAND_MAP = {
     # Greetings
     "hello": "greeting",
@@ -55,10 +43,7 @@ COMMAND_MAP = {
 }
 
 
-# ---------------------------------------------------------------------------
-# Static Responses
-# Fixed text answers looked up by response key.
-# ---------------------------------------------------------------------------
+# Fixed replies for commands that always return the same text
 STATIC_RESPONSES = {
     "help": (
         "Here are the commands I understand:\n"
@@ -96,10 +81,7 @@ STATIC_RESPONSES = {
 }
 
 
-# ---------------------------------------------------------------------------
-# Random Response Pools
-# Used for greetings, goodbyes, jokes, and motivational quotes.
-# ---------------------------------------------------------------------------
+# Lists used when the bot should pick a random reply
 GREETING_RESPONSES = [
     "Hello! How can I help you today?",
     "Hi there! Ask me anything from the help menu.",
@@ -134,15 +116,7 @@ MOTIVATION_QUOTES = [
 
 
 def get_random_response(response_key: str) -> str:
-    """
-    Return a random message for keys that have multiple possible answers.
-
-    Args:
-        response_key: One of 'greeting', 'goodbye', 'joke', or 'motivation'.
-
-    Returns:
-        A randomly selected string from the matching list.
-    """
+    """Pick a random reply from the matching list."""
     random_pools = {
         "greeting": GREETING_RESPONSES,
         "goodbye": GOODBYE_RESPONSES,
@@ -155,13 +129,5 @@ def get_random_response(response_key: str) -> str:
 
 
 def get_static_response(response_key: str) -> str:
-    """
-    Safely fetch a fixed response using dictionary .get().
-
-    Args:
-        response_key: Key from STATIC_RESPONSES.
-
-    Returns:
-        The matching response, or the unknown fallback.
-    """
+    """Get a fixed reply, or return the unknown fallback."""
     return STATIC_RESPONSES.get(response_key, STATIC_RESPONSES["unknown"])

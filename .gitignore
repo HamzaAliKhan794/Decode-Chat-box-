@@ -1,14 +1,24 @@
-# Byte-compiled / cache
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
+*.pyo
 
 # Virtual environments
 .venv/
 venv/
 env/
 
-# IDE
+# Environment variables and secrets (never commit these)
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
+config.local.*
+
+# IDE and editor
 .vscode/
 .idea/
 *.swp
@@ -19,6 +29,6 @@ env/
 Thumbs.db
 desktop.ini
 
-# Logs and local test files
+# Logs and local data
 *.log
 conversation_history.txt
